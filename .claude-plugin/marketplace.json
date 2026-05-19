@@ -1,0 +1,14 @@
+{
+  "name": "aos-activecampaign",
+  "owner": {
+    "name": "Arcanian"
+  },
+  "description": "AOS × ActiveCampaign — a first-party AOS product overlay. AOS skills that drive ActiveCampaign and its Active Intelligence agents, installed alongside the core AOS plugin.",
+  "plugins": [
+    {
+      "name": "aos-activecampaign",
+      "source": "./activecampaign",
+      "description": "AOS × ActiveCampaign overlay — the activecampaign connector + 10 aos-ac-* skills (audit, lifecycle, automation design, segments, campaigns, CRM, performance)."
+    }
+  ]
+}

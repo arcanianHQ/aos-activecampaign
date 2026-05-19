@@ -1,0 +1,41 @@
+AOS × ActiveCampaign Partner Pack
+Copyright (c) 2026 László Fazakas
+
+This repository is the AOS × ActiveCampaign overlay — a first-party AOS product
+overlay that installs alongside the core AOS plugin (arcanianHQ/aos-cowork-plugin).
+It is published under a dual license:
+
+- Apache License 2.0 — all code, skills, configuration, `.mcp.json`, plugin
+  manifests, and Claude-executable markdown. See the LICENSE file.
+
+- Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) —
+  all prose, methodology, and documentation (the `activecampaign/docs/`
+  directory and README files). See https://creativecommons.org/licenses/by-sa/4.0/
+
+IP is held personally by László Fazakas. Arcanian Consulting Kft. commercialises
+services around AOS but does not own the underlying IP.
+
+The full AOS system — the complete skill and pattern libraries, cohort tooling,
+and server-side components — is not part of this repository.
+
+Unlike a paid product overlay, this overlay is published openly: it is a
+co-marketing asset for the AOS × ActiveCampaign partnership.
+
+
+Third-party platforms & trademarks
+----------------------------------
+
+This overlay integrates with ActiveCampaign and is an original synthesis — the
+AOS skill set and the 7+1 Layer Framework are the authors' own work.
+
+- ActiveCampaign and Active Intelligence are trademarks of ActiveCampaign, LLC.
+  This overlay is an independent integration; it is not affiliated with, nor
+  endorsed by, ActiveCampaign unless a partnership states otherwise.
+
+- Claude, Claude Code, and Cowork are trademarks of Anthropic PBC. AOS is an
+  independent plugin for the Claude platform; it is not affiliated with, nor
+  endorsed by, Anthropic.
+
+- Model Context Protocol (MCP) is an open standard published by Anthropic.
+
+All other trademarks are the property of their respective owners.
