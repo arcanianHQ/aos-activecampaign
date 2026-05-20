@@ -1,6 +1,6 @@
 ---
-name: aos-ac-connect
-description: ActiveCampaign connection diagnostic — verifies the activecampaign MCP connector is live and inventories the account (lists, automations, pipelines, tags, custom fields, sending identity). The "what you have" map and the preflight every other aos-ac-* skill depends on. Trigger on "connect ActiveCampaign", "is ActiveCampaign connected", "what's in my ActiveCampaign account".
+name: aos-activecampaign-connect
+description: ActiveCampaign connection diagnostic — verifies the activecampaign MCP connector is live and inventories the account (lists, automations, pipelines, tags, custom fields, sending identity). The "what you have" map and the preflight every other aos-activecampaign-* skill depends on. Trigger on "connect ActiveCampaign", "is ActiveCampaign connected", "what's in my ActiveCampaign account".
 scope: int-company
 flavor: [company, advanced, internal]
 class: intelligence
@@ -51,12 +51,12 @@ Resolve `communication-language` and `content-language` from `AOS_CONFIG.md` dur
 
 Establish whether ActiveCampaign is reachable for this client, and — if it is —
 produce the **account map**: a structured inventory of what the account already
-contains. This is the **preflight** that every other `aos-ac-*` skill reads
+contains. This is the **preflight** that every other `aos-activecampaign-*` skill reads
 before it runs, so no downstream skill assumes a list, automation, or pipeline
 that does not exist or a connector capability that is not present.
 
 It **inventories** — it does not change anything in ActiveCampaign and does not
-diagnose quality. Quality is `aos-ac-audit`; this skill answers only *what is
+diagnose quality. Quality is `aos-activecampaign-audit`; this skill answers only *what is
 there* and *what can be reached*.
 
 ## Connector — activecampaign (graceful degradation)
@@ -94,7 +94,7 @@ subset can change. Record exactly which capabilities the live session reaches.
 With the connector present, inventory — in aggregate only:
 
 - **Lists** — count, names, approximate sizes, the sending-permission boundary.
-- **Tags** — count, and the apparent taxonomy (is there one? — `aos-ac-taxonomy`
+- **Tags** — count, and the apparent taxonomy (is there one? — `aos-activecampaign-taxonomy`
   is the fix if not).
 - **Custom fields** — count and coverage, for contacts / deals / accounts.
 - **Automations** — count, which are active, broad purpose.
@@ -107,7 +107,7 @@ With the connector present, inventory — in aggregate only:
 
 Write `deliverables/<YYYY-MM>/activecampaign-account-map.md`: connector status,
 the capability list the live session reaches, and the inventory. End with the
-**recommended next skill** — usually `aos-ac-audit` for a quality read. Present
+**recommended next skill** — usually `aos-activecampaign-audit` for a quality read. Present
 the map to the user.
 
 ## Output Sections
@@ -141,8 +141,8 @@ its frontmatter — see `docs/artifact-versioning.md` §1. Stamp `generated_by`,
 
 - **Upstream:** `aos-onboard` (scaffolds the folder, adds the connector);
   `aos-route-question` routes ActiveCampaign connection questions here.
-- **Downstream:** every other `aos-ac-*` skill reads the account map as its
-  preflight. `aos-ac-audit` is the usual next step.
+- **Downstream:** every other `aos-activecampaign-*` skill reads the account map as its
+  preflight. `aos-activecampaign-audit` is the usual next step.
 
 ## Versioning
 

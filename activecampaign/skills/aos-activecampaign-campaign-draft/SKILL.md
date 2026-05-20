@@ -1,5 +1,5 @@
 ---
-name: aos-ac-campaign-draft
+name: aos-activecampaign-campaign-draft
 description: Draft an ActiveCampaign campaign or automation email in the client's brand voice, structured for ActiveCampaign and ready to push via the connector. Wraps the core aos-draft-content after-step. Trigger on "draft an ActiveCampaign email", "write a campaign for ActiveCampaign", "draft the welcome email".
 scope: int-company
 flavor: [company, advanced, internal]
@@ -16,14 +16,14 @@ overlay-mode: wrap
 wraps: aos-draft-content
 wrap-point: after
 requires-core: ">=0.40.0"
-args-hint: "<what to draft> — a campaign topic, or an email brief from aos-ac-automation-design"
+args-hint: "<what to draft> — a campaign topic, or an email brief from aos-activecampaign-automation-design"
 inputs:
   - AOS_CONFIG.md
   - client/CLIENT_CONFIG.md
   - brand/ (ICP, OFFER, POSITIONING)
   - content-system/ (voice, patterns, content-type specs)
   - deliverables/<YYYY-MM>/automations/<name>-design.md (email briefs, if drafting for an automation)
-  - ontology/calibration/ (prior aos-ac-calibrate learnings)
+  - ontology/calibration/ (prior aos-activecampaign-calibrate learnings)
   - activecampaign MCP tools (when the connector is present)
 outputs:
   - content/<YYYY-MM>/activecampaign/<name>.md (the draft, AC-structured)
@@ -72,11 +72,11 @@ the ActiveCampaign-specific layer that core has no reason to know about.
   where the draft addresses the contact, ready for the email-personalization
   agent.
 - **Predictive-sending note** — flag where predictive send time should apply.
-- **Segment / audience binding** — name the `aos-ac-segment-build` segment this
+- **Segment / audience binding** — name the `aos-activecampaign-segment-build` segment this
   email targets.
 - **Automation context** — when drafting an automation step, honour the brief
-  from `aos-ac-automation-design` (position in the flow, the goal, the prior step).
-- **Calibration** — apply prior `aos-ac-calibrate` learnings before presenting.
+  from `aos-activecampaign-automation-design` (position in the flow, the goal, the prior step).
+- **Calibration** — apply prior `aos-activecampaign-calibrate` learnings before presenting.
 
 ## Connector — activecampaign (graceful degradation)
 
@@ -98,11 +98,11 @@ Core `aos-draft-content` produces the voiced draft from `brand/` +
 
 Recast the draft into AC email structure: subject, preview text, block body, CTA.
 Place personalization tags. Bind the target segment. If this is an automation
-step, align it to the `aos-ac-automation-design` brief.
+step, align it to the `aos-activecampaign-automation-design` brief.
 
 ### Step 2 — Apply calibration
 
-Apply any prior `aos-ac-calibrate` learnings — the patterns the operator has
+Apply any prior `aos-activecampaign-calibrate` learnings — the patterns the operator has
 repeatedly corrected.
 
 ### Step 3 — Emit
@@ -130,17 +130,17 @@ Every artifact carries the **standard provenance block** — `docs/artifact-vers
 2. **Draft, then confirm the push.** Writing the draft to the granted folder is
    normal; pushing it live to ActiveCampaign is a separate, explicitly confirmed step.
 3. **Degrade, never fail** when the connector is absent.
-4. Apply `aos-ac-calibrate` learnings before presenting.
+4. Apply `aos-activecampaign-calibrate` learnings before presenting.
 5. Single client — operate only within the granted folder.
 6. Write drafts to `content/`, never to `brand/`.
 
 ## Integration
 
 - **Wraps:** `aos-draft-content` (`wrap-point: after`).
-- **Upstream:** `aos-ac-automation-design` (email briefs); `aos-ac-segment-build`
+- **Upstream:** `aos-activecampaign-automation-design` (email briefs); `aos-activecampaign-segment-build`
   (the target segment).
-- **Downstream:** `aos-ac-calibrate` learns from edits made to these drafts;
-  `aos-ac-performance` reviews them once sent.
+- **Downstream:** `aos-activecampaign-calibrate` learns from edits made to these drafts;
+  `aos-activecampaign-performance` reviews them once sent.
 
 ## Versioning
 

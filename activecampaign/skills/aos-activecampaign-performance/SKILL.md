@@ -1,5 +1,5 @@
 ---
-name: aos-ac-performance
+name: aos-activecampaign-performance
 description: Interpret ActiveCampaign campaign and automation performance against AOS benchmarks, harnessing Active Intelligence Performance Intelligence — what is working, what is not, and what to do next. Trigger on "how is my ActiveCampaign performing", "review my campaign results", "what should I fix in ActiveCampaign", "interpret my automation performance".
 scope: int-company
 flavor: [company, advanced, internal]
@@ -30,7 +30,7 @@ outputs:
   - ontology/recommendations/REC-NNN-*.md
 preflight:
   - client-config
-  - aos-ac-connect
+  - aos-activecampaign-connect
 connector:
   name: activecampaign
   required: false
@@ -97,7 +97,7 @@ unprompted recommendations, this skill is where they are triaged.
 
 1. Confirm the granted-folder root; read `AOS_CONFIG.md`.
 2. Verify `client/CLIENT_CONFIG.md`. If absent → `aos-onboard`.
-3. Read the `aos-ac-connect` account map and the prior `deliverables/` designs —
+3. Read the `aos-activecampaign-connect` account map and the prior `deliverables/` designs —
    performance is measured *against the intent that was designed*.
 4. Scan `brand/` for the GTM intent.
 
@@ -111,8 +111,8 @@ benchmarks, and Performance Intelligence's flags. Show the arithmetic.
 
 For each notable result — strong or weak — name the likely cause and the
 confidence. Run a cross-skill check: a weak campaign may be a content problem
-(`aos-ac-campaign-draft`), a segment problem (`aos-ac-segment-build`), a lifecycle
-gap (`aos-ac-lifecycle-map`), or a pipeline problem (`aos-ac-pipeline`). Point to
+(`aos-activecampaign-campaign-draft`), a segment problem (`aos-activecampaign-segment-build`), a lifecycle
+gap (`aos-activecampaign-lifecycle-map`), or a pipeline problem (`aos-activecampaign-pipeline`). Point to
 the skill that fixes it.
 
 ### Step 3 — Emit
@@ -148,10 +148,10 @@ Every artifact carries the **standard provenance block** — `docs/artifact-vers
 
 ## Integration
 
-- **Upstream:** `aos-ac-connect`; the prior `aos-ac-*` designs (the intent);
+- **Upstream:** `aos-activecampaign-connect`; the prior `aos-activecampaign-*` designs (the intent);
   `aos-route-question` routes ActiveCampaign performance questions here.
-- **Downstream:** RECs route to `aos-ac-campaign-draft`, `aos-ac-segment-build`,
-  `aos-ac-automation-design`, `aos-ac-lifecycle-map`, `aos-ac-pipeline`; the core
+- **Downstream:** RECs route to `aos-activecampaign-campaign-draft`, `aos-activecampaign-segment-build`,
+  `aos-activecampaign-automation-design`, `aos-activecampaign-lifecycle-map`, `aos-activecampaign-pipeline`; the core
   GTM loop (`aos-review`) consumes the findings.
 
 ## Versioning

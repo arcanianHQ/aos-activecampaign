@@ -10,7 +10,7 @@ with no edits to core.
 activecampaign/
 ├── .claude-plugin/plugin.json    plugin manifest
 ├── .mcp.json                     the activecampaign connector declaration
-├── skills/                       the 10 aos-ac-* skills
+├── skills/                       the 11 aos-activecampaign-* skills
 └── docs/
     ├── activecampaign-capability-map.md   the ActiveCampaign surface, baked in
     ├── connector-activecampaign.md        connector setup + degrade behaviour
@@ -28,8 +28,8 @@ fields (see
 - `overlay-mode: add | wrap | replace`
 - `requires-core: ">=0.40.0"` — the core plugin version targeted
 
-First-party product overlay → skills keep the `aos-*` namespace (`aos-ac-*`),
-`owner: arcanian`, `scope: int-company`. Core never ships an `aos-ac-*` skill,
+First-party product overlay → skills keep the `aos-*` namespace (`aos-activecampaign-*`),
+`owner: arcanian`, `scope: int-company`. Core never ships an `aos-activecampaign-*` skill,
 so there is no collision.
 
 ## The connector

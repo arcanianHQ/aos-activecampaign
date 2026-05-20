@@ -1,6 +1,6 @@
 # The `activecampaign` connector
 
-Every `aos-ac-*` skill is **connector-gated on `activecampaign`**. This doc is
+Every `aos-activecampaign-*` skill is **connector-gated on `activecampaign`**. This doc is
 how the connector is set up and how skills behave when it is absent.
 
 ## What the connector is
@@ -10,7 +10,7 @@ plan tiers). The connector is that MCP server, reached over HTTP.
 
 A connector counts as **connected** only if its MCP tools are actually present
 in the session — the same posture the core router (`aos-route-question`) uses.
-The `aos-ac-connect` skill is the canonical check.
+The `aos-activecampaign-connect` skill is the canonical check.
 
 ## The Remote MCP URL is per-account
 
@@ -46,7 +46,7 @@ before starting the session. Claude Code expands the variable at load time.
 
 ## Graceful degradation — the contract
 
-Every `aos-ac-*` skill **degrades, never fails**, when the connector is absent:
+Every `aos-activecampaign-*` skill **degrades, never fails**, when the connector is absent:
 
 - **Connector present** → pull live ActiveCampaign data through the MCP tools.
   Tag everything sourced this way `[DATA]`.
@@ -73,5 +73,5 @@ When a skill needs depth the MCP server does not reach, it falls back to API v3
 and **says so** in the deliverable. Per the AOS pluggable-adapter stance, the
 MCP connector is preferred; the API is the depth fallback, not the default.
 
-`aos-ac-connect` records, per session, exactly which capabilities the live
+`aos-activecampaign-connect` records, per session, exactly which capabilities the live
 connector reaches — so downstream skills never assume a tool that is not there.

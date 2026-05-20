@@ -1,5 +1,5 @@
 ---
-name: aos-ac-audit
+name: aos-activecampaign-audit
 description: Full ActiveCampaign account audit against AOS best practice — list hygiene, tag-taxonomy sprawl, automation coverage, deliverability signals, segment and scoring quality. Produces a scored findings document and RECs into the ontology. Trigger on "audit my ActiveCampaign", "is my ActiveCampaign set up well", "ActiveCampaign health check".
 scope: int-company
 flavor: [company, advanced, internal]
@@ -19,7 +19,7 @@ inputs:
   - AOS_CONFIG.md
   - client/CLIENT_CONFIG.md
   - brand/ (ICP, OFFER, POSITIONING — the audit reads the account against the strategy)
-  - deliverables/<YYYY-MM>/activecampaign-account-map.md (the aos-ac-connect preflight)
+  - deliverables/<YYYY-MM>/activecampaign-account-map.md (the aos-activecampaign-connect preflight)
   - ontology/findings/ + ontology/recommendations/ (dedup before emitting)
   - inbox/**/*.md (account exports, deliverability reports)
   - activecampaign MCP tools (when the connector is present)
@@ -29,7 +29,7 @@ outputs:
   - ontology/recommendations/REC-NNN-*.md
 preflight:
   - client-config
-  - aos-ac-connect
+  - aos-activecampaign-connect
 connector:
   name: activecampaign
   required: false
@@ -59,8 +59,8 @@ Resolve `communication-language` and `content-language` from `AOS_CONFIG.md` (pe
 Audit a client's ActiveCampaign account against AOS best practice and produce a
 **scored findings document**: where the account is healthy, where it leaks
 value, and what to fix. The audit is a *diagnosis* — it does not change the
-account. The fixes are downstream (`aos-ac-taxonomy`, `aos-ac-lifecycle-map`,
-`aos-ac-automation-design`, and the rest).
+account. The fixes are downstream (`aos-activecampaign-taxonomy`, `aos-activecampaign-lifecycle-map`,
+`aos-activecampaign-automation-design`, and the rest).
 
 **Posture:** Discovery, not pronouncement. Show the arithmetic — engagement
 rates, dormant share, automation coverage percentages. Tag every evidence item
@@ -75,7 +75,7 @@ Connector-gated on `activecampaign` (see `docs/connector-activecampaign.md`).
   inventories, automation activity, campaign performance, deliverability
   signals. Tag `[DATA]`.
 - **Connector absent** → **degrade, do not fail.** Audit from the
-  `aos-ac-connect` account map and `inbox/` exports; flag a "Data gap —
+  `aos-activecampaign-connect` account map and `inbox/` exports; flag a "Data gap —
   ActiveCampaign not connected" callout and lower causal confidence on metric-
   dependent findings.
 
@@ -103,7 +103,7 @@ detailed scoring bands live inline in this skill — refine them after real runs
 
 1. Confirm the granted-folder root; read `AOS_CONFIG.md`.
 2. Verify `client/CLIENT_CONFIG.md`. If absent → `aos-onboard`.
-3. Read the `aos-ac-connect` account map. If none exists, run `aos-ac-connect`
+3. Read the `aos-activecampaign-connect` account map. If none exists, run `aos-activecampaign-connect`
    first (or inline its connector check).
 4. Scan `brand/` — the audit reads the account *against the strategy*: a tag
    scheme is only "good" if it serves this ICP.
@@ -118,13 +118,13 @@ rationale. Call out the **single worst dimension**.
 
 For each substantive finding write an `FND` to `ontology/findings/`; for each
 fix direction write a `REC` to `ontology/recommendations/` (frontmatter per
-`ontology/README.md`, `layer: L5`, `source: aos-ac-audit`). **Dedup first** —
+`ontology/README.md`, `layer: L5`, `source: aos-activecampaign-audit`). **Dedup first** —
 scan existing FNDs/RECs and supersede or reference rather than duplicate.
 
 ### Step 3 — Synthesise
 
 Write `deliverables/<YYYY-MM>/activecampaign-audit.md` — the scorecard, the worst
-dimension, the prioritised fix list mapped to the downstream `aos-ac-*` skill
+dimension, the prioritised fix list mapped to the downstream `aos-activecampaign-*` skill
 that executes each fix. Present the draft — Accept / Revise / Regenerate.
 
 ## Output Sections
@@ -154,11 +154,11 @@ Every artifact carries the **standard provenance block** — see
 
 ## Integration
 
-- **Upstream:** `aos-ac-connect` (the account map); `aos-route-question` routes
+- **Upstream:** `aos-activecampaign-connect` (the account map); `aos-route-question` routes
   ActiveCampaign health questions here; core `aos-diagnose-lifecycle` when its
   L5 pass points at the email platform.
-- **Downstream:** the RECs route to `aos-ac-taxonomy`, `aos-ac-lifecycle-map`,
-  `aos-ac-automation-design`, `aos-ac-segment-build`, `aos-ac-pipeline`.
+- **Downstream:** the RECs route to `aos-activecampaign-taxonomy`, `aos-activecampaign-lifecycle-map`,
+  `aos-activecampaign-automation-design`, `aos-activecampaign-segment-build`, `aos-activecampaign-pipeline`.
 
 ## Versioning
 

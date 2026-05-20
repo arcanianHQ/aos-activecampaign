@@ -1,7 +1,7 @@
 {
   "name": "aos-activecampaign",
-  "version": "0.1.0",
-  "description": "AOS × ActiveCampaign — a first-party AOS product overlay. Installs alongside the core AOS plugin and adds the activecampaign connector plus 10 aos-ac-* skills that drive ActiveCampaign's API and its Active Intelligence AI agents. Layer-indexed into the 7+1 Layer Framework.",
+  "version": "0.2.0",
+  "description": "AOS × ActiveCampaign — a first-party AOS product overlay. Installs alongside the core AOS plugin and adds the activecampaign connector plus 11 aos-activecampaign-* skills that drive ActiveCampaign's API and its Active Intelligence AI agents — including aos-activecampaign-brief-ai, the paste-ready AI-brief author. Layer-indexed into the 7+1 Layer Framework.",
   "author": { "name": "Arcanian" },
   "keywords": ["aos", "gtm", "activecampaign", "active-intelligence", "email-marketing", "marketing-automation", "crm", "overlay", "arcanian"]
 }

@@ -41,15 +41,16 @@ overlay drives:
 
 | Agent / feature | What it does | Driven by |
 |---|---|---|
-| **Segment builder agent** | builds an audience segment from a plain-language description of the ideal customer | `aos-ac-segment-build` |
-| **Automation builder agent** | builds a marketing automation from a prompt — triggers, conditions, waits, goals | `aos-ac-automation-design` |
-| **Goal-from-prompt** | turns a stated business goal into an automation goal + structure | `aos-ac-automation-design` |
-| **Email personalization** | personalizes email content at scale without manual tagging | `aos-ac-campaign-draft` |
-| **Form generator** | generates a conversion-optimized form from a single sentence | `aos-ac-audit` (recommends), `aos-ac-segment-build` |
-| **Performance Intelligence** | continuously benchmarks campaigns/automations against billions of platform signals; flags over/under-performance and the creative/timing/audience factors behind it | `aos-ac-performance` |
-| **Predictive sending / content** | predicts the best send time and content per contact | `aos-ac-campaign-draft`, `aos-ac-automation-design` |
-| **Agent-to-user AI** (Spring 2026) | AI autonomously surfaces insights and recommendations from performance signals | `aos-ac-performance` |
-| **Brand-voice personalization** (Spring 2026) | tunes Active Intelligence output to a business's brand voice and priorities | `aos-ac-calibrate` feeds this |
+| **Segment builder agent** | builds an audience segment from a plain-language description of the ideal customer | `aos-activecampaign-segment-build` |
+| **Automation builder agent** | builds a marketing automation from a prompt — triggers, conditions, waits, goals | `aos-activecampaign-automation-design` |
+| **Goal-from-prompt** | turns a stated business goal into an automation goal + structure | `aos-activecampaign-automation-design` |
+| **Email personalization** | personalizes email content at scale without manual tagging | `aos-activecampaign-campaign-draft` |
+| **Form generator** | generates a conversion-optimized form from a single sentence | `aos-activecampaign-audit` (recommends), `aos-activecampaign-segment-build` |
+| **Performance Intelligence** | continuously benchmarks campaigns/automations against billions of platform signals; flags over/under-performance and the creative/timing/audience factors behind it | `aos-activecampaign-performance` |
+| **Predictive sending / content** | predicts the best send time and content per contact | `aos-activecampaign-campaign-draft`, `aos-activecampaign-automation-design` |
+| **Agent-to-user AI** (Spring 2026) | AI autonomously surfaces insights and recommendations from performance signals | `aos-activecampaign-performance` |
+| **Brand-voice personalization** (Spring 2026) | tunes Active Intelligence output to a business's brand voice and priorities | `aos-activecampaign-calibrate` feeds this |
+| **Cross-agent paste-ready brief** | the schema-strict, paste-ready prompt that drives whichever AC AI agent (automation builder, segment builder, form generator, goal-from-prompt) | `aos-activecampaign-brief-ai` |
 
 **The overlay's thesis.** A bare MCP connection lets Claude *ask* these agents
 things. These skills instead *direct* them: each skill composes AOS brand
@@ -69,7 +70,7 @@ agent's instruction. The skill is the prompt.
   performance, add contacts to automations, trigger automations; retrieve
   **campaign** performance and newsletter analytics; manage **lists**.
 - Treat the MCP toolset as the live source of truth — enumerate the tools
-  actually present in the session before relying on a capability (`aos-ac-connect`
+  actually present in the session before relying on a capability (`aos-activecampaign-connect`
   does this).
 
 ### API v3 (fallback / depth)
@@ -84,7 +85,7 @@ agent's instruction. The skill is the prompt.
 ## 4. Known limitations / watch-items
 
 - **MCP subset < API surface.** Deal-pipeline depth, scoring config, and some
-  reports may require the API. `aos-ac-connect` records what the live session
+  reports may require the API. `aos-activecampaign-connect` records what the live session
   can actually reach.
 - **Per-account MCP URL** — no central endpoint; connector setup is per client.
 - **Plan-gated depth.** Some Active Intelligence and reporting depth varies by

@@ -1,6 +1,6 @@
 ---
-name: aos-ac-calibrate
-description: Calibration loop for ActiveCampaign content — learns from the edits an operator makes to aos-ac-campaign-draft output and records the patterns so future drafts need fewer corrections. Trigger on "calibrate ActiveCampaign drafts", "the ActiveCampaign emails keep needing the same fixes", "learn from my edits".
+name: aos-activecampaign-calibrate
+description: Calibration loop for ActiveCampaign content — learns from the edits an operator makes to aos-activecampaign-campaign-draft output and records the patterns so future drafts need fewer corrections. Trigger on "calibrate ActiveCampaign drafts", "the ActiveCampaign emails keep needing the same fixes", "learn from my edits".
 scope: int-company
 flavor: [company, advanced, internal]
 class: intelligence
@@ -14,7 +14,7 @@ overlay: true
 overlay-product: activecampaign
 overlay-mode: add
 requires-core: ">=0.40.0"
-args-hint: "(no args — compares recent aos-ac-campaign-draft output against the operator's edited / sent versions)"
+args-hint: "(no args — compares recent aos-activecampaign-campaign-draft output against the operator's edited / sent versions)"
 inputs:
   - AOS_CONFIG.md
   - client/CLIENT_CONFIG.md
@@ -52,11 +52,11 @@ Resolve `communication-language` and `content-language` from `AOS_CONFIG.md` (pe
 
 ## Purpose
 
-Close the loop on ActiveCampaign content quality. `aos-ac-campaign-draft`
+Close the loop on ActiveCampaign content quality. `aos-activecampaign-campaign-draft`
 produces drafts; the operator edits them before sending. Those edits are signal —
 they say where the draft was consistently wrong. This skill **compares the draft
 against the edited / as-sent version**, extracts the recurring corrections, and
-records them so `aos-ac-campaign-draft` applies them next time and the operator
+records them so `aos-activecampaign-campaign-draft` applies them next time and the operator
 stops making the same fix.
 
 It is the ActiveCampaign analogue of the core Cowork calibration loop. Over
@@ -84,7 +84,7 @@ Connector-gated on `activecampaign` (see `docs/connector-activecampaign.md`).
 
 ### Step 1 — Pair drafts with their edited versions
 
-For each recent `aos-ac-campaign-draft` output, find the operator-edited or
+For each recent `aos-activecampaign-campaign-draft` output, find the operator-edited or
 as-sent version (live via the connector, or from `inbox/`). Pairs with no
 "after" are skipped — note them.
 
@@ -99,7 +99,7 @@ specific before/after — for each pattern.
 
 Write each pattern as a `CAL` record to `ontology/calibration/`: what the draft
 did, what the operator changed it to, the rule for next time. Present the
-records — Accept / Revise / Regenerate. `aos-ac-campaign-draft` reads these on
+records — Accept / Revise / Regenerate. `aos-activecampaign-campaign-draft` reads these on
 its next run.
 
 ## Output Sections
@@ -126,8 +126,8 @@ Every artifact carries the **standard provenance block** — `docs/artifact-vers
 
 ## Integration
 
-- **Upstream:** `aos-ac-campaign-draft` (the drafts being calibrated).
-- **Downstream:** `aos-ac-campaign-draft` reads the `CAL` records; the records
+- **Upstream:** `aos-activecampaign-campaign-draft` (the drafts being calibrated).
+- **Downstream:** `aos-activecampaign-campaign-draft` reads the `CAL` records; the records
   also feed ActiveCampaign brand-voice personalization once that is available.
 
 ## Versioning

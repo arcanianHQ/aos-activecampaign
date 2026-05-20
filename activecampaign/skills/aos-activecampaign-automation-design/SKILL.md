@@ -1,5 +1,5 @@
 ---
-name: aos-ac-automation-design
+name: aos-activecampaign-automation-design
 description: Design an ActiveCampaign marketing automation from a GTM brief — the skill IS the prompt that commands ActiveCampaign's Active Intelligence automation-builder agent. Specifies triggers, conditions, waits, goals, and actions, governed by AOS brand intelligence. Trigger on "design an ActiveCampaign automation", "build a welcome series", "create a win-back automation".
 scope: int-company
 flavor: [company, advanced, internal]
@@ -14,7 +14,7 @@ overlay: true
 overlay-product: activecampaign
 overlay-mode: add
 requires-core: ">=0.40.0"
-args-hint: "<automation purpose> — e.g. 'welcome series', 'win-back', or a gap brief from aos-ac-lifecycle-map"
+args-hint: "<automation purpose> — e.g. 'welcome series', 'win-back', or a gap brief from aos-activecampaign-lifecycle-map"
 inputs:
   - AOS_CONFIG.md
   - client/CLIENT_CONFIG.md
@@ -28,7 +28,7 @@ outputs:
   - ontology/recommendations/REC-NNN-*.md
 preflight:
   - client-config
-  - aos-ac-connect
+  - aos-activecampaign-connect
 connector:
   name: activecampaign
   required: false
@@ -89,8 +89,8 @@ Every designed automation specifies, in AOS structure:
   changes, score changes, CRM actions, notifications.
 - **Timing** — wait durations; where predictive sending applies.
 - **Content** — for each email, a brief composed from `content-system/` voice
-  and patterns (drafted in full by `aos-ac-campaign-draft`).
-- **Tag vocabulary** — every tag referenced exists in the `aos-ac-taxonomy`
+  and patterns (drafted in full by `aos-activecampaign-campaign-draft`).
+- **Tag vocabulary** — every tag referenced exists in the `aos-activecampaign-taxonomy`
   scheme; no new free-form tags.
 
 ## Process
@@ -99,8 +99,8 @@ Every designed automation specifies, in AOS structure:
 
 1. Confirm the granted-folder root; read `AOS_CONFIG.md`.
 2. Verify `client/CLIENT_CONFIG.md`. If absent → `aos-onboard`.
-3. Read the `aos-ac-connect` account map, the `aos-ac-taxonomy` scheme, and the
-   `aos-ac-lifecycle-map` gap brief if this design answers a gap.
+3. Read the `aos-activecampaign-connect` account map, the `aos-activecampaign-taxonomy` scheme, and the
+   `aos-activecampaign-lifecycle-map` gap brief if this design answers a gap.
 4. Scan `brand/` and `content-system/`.
 
 ### Step 1 — Design the automation
@@ -126,7 +126,7 @@ agent prompt. Emit a `REC`. Present the draft — Accept / Revise / Regenerate.
 - Context + connector status
 - The automation design — goal, trigger, steps, timing, exits
 - The Active Intelligence automation-builder prompt (verbatim)
-- Email briefs — one per email, for `aos-ac-campaign-draft`
+- Email briefs — one per email, for `aos-activecampaign-campaign-draft`
 - **What did we get wrong? What's missing?**
 
 ## Provenance
@@ -140,16 +140,16 @@ Every artifact carries the **standard provenance block** — `docs/artifact-vers
 2. **Drive the agent, don't replace it.** The deliverable is a precise prompt for
    the Active Intelligence automation-builder — composed from `brand/`, not generic.
 3. **Use the governed taxonomy** — every tag referenced exists in the
-   `aos-ac-taxonomy` scheme; never invent free-form tags.
+   `aos-activecampaign-taxonomy` scheme; never invent free-form tags.
 4. **Degrade, never fail** when the connector is absent.
 5. Every step serves the goal — cut the rest.
 6. Single client — operate only within the granted folder.
 
 ## Integration
 
-- **Upstream:** `aos-ac-lifecycle-map` (the gap brief); `aos-ac-taxonomy` (the
-  vocabulary); `aos-ac-connect`.
-- **Downstream:** `aos-ac-campaign-draft` drafts each email; `aos-ac-performance`
+- **Upstream:** `aos-activecampaign-lifecycle-map` (the gap brief); `aos-activecampaign-taxonomy` (the
+  vocabulary); `aos-activecampaign-connect`.
+- **Downstream:** `aos-activecampaign-campaign-draft` drafts each email; `aos-activecampaign-performance`
   reviews the automation once live.
 
 ## Versioning

@@ -1,5 +1,5 @@
 ---
-name: aos-ac-taxonomy
+name: aos-activecampaign-taxonomy
 description: Design and enforce a disciplined ActiveCampaign tag, custom-field, and list taxonomy — the cure for the tag-sprawl that makes most ActiveCampaign accounts unworkable. Produces a governed taxonomy spec and a migration plan. Trigger on "fix my ActiveCampaign tags", "tag taxonomy", "clean up ActiveCampaign", "organize my custom fields".
 scope: int-company
 flavor: [company, advanced, internal]
@@ -21,14 +21,14 @@ inputs:
   - brand/ (ICP, OFFER — the taxonomy must serve real segments)
   - deliverables/<YYYY-MM>/activecampaign-account-map.md
   - deliverables/<YYYY-MM>/activecampaign-audit.md (if present — the sprawl finding)
-  - ontology/recommendations/ (taxonomy RECs from aos-ac-audit)
+  - ontology/recommendations/ (taxonomy RECs from aos-activecampaign-audit)
   - activecampaign MCP tools (when the connector is present)
 outputs:
   - deliverables/<YYYY-MM>/activecampaign-taxonomy.md (the governed taxonomy spec + migration plan)
   - ontology/recommendations/REC-NNN-*.md
 preflight:
   - client-config
-  - aos-ac-connect
+  - aos-activecampaign-connect
 connector:
   name: activecampaign
   required: false
@@ -63,7 +63,7 @@ tags, custom fields, and lists that serves the client's actual segments, plus a
 
 It produces a **spec** — the design and the plan. By default it does not mutate
 the account; applying the migration is a confirmed, deliberate step (see Hard
-Rules). The taxonomy is the substrate every other `aos-ac-*` skill relies on.
+Rules). The taxonomy is the substrate every other `aos-activecampaign-*` skill relies on.
 
 ## Connector — activecampaign (graceful degradation)
 
@@ -71,7 +71,7 @@ Connector-gated on `activecampaign` (see `docs/connector-activecampaign.md`).
 
 - **Connector present** → read the live tag / field / list inventory; identify
   duplicates, dead tags, and convention breaks.
-- **Connector absent** → **degrade, do not fail.** Work from the `aos-ac-connect`
+- **Connector absent** → **degrade, do not fail.** Work from the `aos-activecampaign-connect`
   account map and `inbox/` exports; flag the gap; the migration plan is then a
   template to apply once connected.
 
@@ -100,7 +100,7 @@ never used as ad-hoc segments. The exact families are tailored per client from
 
 1. Confirm the granted-folder root; read `AOS_CONFIG.md`.
 2. Verify `client/CLIENT_CONFIG.md`. If absent → `aos-onboard`.
-3. Read the `aos-ac-connect` account map and any `aos-ac-audit` taxonomy finding.
+3. Read the `aos-activecampaign-connect` account map and any `aos-activecampaign-audit` taxonomy finding.
 4. Scan `brand/` — the taxonomy must serve *this ICP's* real segments.
 
 ### Step 1 — Diagnose the current state
@@ -153,8 +153,8 @@ Every artifact carries the **standard provenance block** — `docs/artifact-vers
 
 ## Integration
 
-- **Upstream:** `aos-ac-audit` (the sprawl finding); `aos-ac-connect`.
-- **Downstream:** `aos-ac-segment-build` and `aos-ac-automation-design` consume
+- **Upstream:** `aos-activecampaign-audit` (the sprawl finding); `aos-activecampaign-connect`.
+- **Downstream:** `aos-activecampaign-segment-build` and `aos-activecampaign-automation-design` consume
   the governed taxonomy as their vocabulary.
 
 ## Versioning

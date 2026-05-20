@@ -8,7 +8,7 @@
     {
       "name": "aos-activecampaign",
       "source": "./activecampaign",
-      "description": "AOS × ActiveCampaign overlay — the activecampaign connector + 10 aos-ac-* skills (audit, lifecycle, automation design, segments, campaigns, CRM, performance)."
+      "description": "AOS × ActiveCampaign overlay — the activecampaign connector + 11 aos-activecampaign-* skills (audit, lifecycle, automation design, segments, campaigns, CRM, performance, paste-ready AI briefs)."
     }
   ]
 }

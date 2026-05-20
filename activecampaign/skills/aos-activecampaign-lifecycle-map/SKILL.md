@@ -1,5 +1,5 @@
 ---
-name: aos-ac-lifecycle-map
+name: aos-activecampaign-lifecycle-map
 description: Map the customer lifecycle to ActiveCampaign automation coverage — which lifecycle stage has an automation and which has a gap (no welcome, no nurture, no win-back, no post-purchase, no churn-risk). Produces a 7+1-layer coverage matrix and a prioritised gap list. Trigger on "lifecycle coverage", "what automations am I missing", "map my ActiveCampaign automations".
 scope: int-company
 flavor: [company, advanced, internal]
@@ -28,7 +28,7 @@ outputs:
   - ontology/recommendations/REC-NNN-*.md
 preflight:
   - client-config
-  - aos-ac-connect
+  - aos-activecampaign-connect
 connector:
   name: activecampaign
   required: false
@@ -61,7 +61,7 @@ accounts have a welcome series and little else; the value leaks at the stages
 nobody automated.
 
 It **diagnoses coverage** — it produces a coverage matrix and a prioritised gap
-list. It does not build automations; that is `aos-ac-automation-design`. This is
+list. It does not build automations; that is `aos-activecampaign-automation-design`. This is
 the bridge between the core `aos-diagnose-lifecycle` diagnostic and the
 ActiveCampaign-specific build work.
 
@@ -71,7 +71,7 @@ Connector-gated on `activecampaign` (see `docs/connector-activecampaign.md`).
 
 - **Connector present** → enumerate the live automations, their triggers and
   whether they are active; read engagement per automation.
-- **Connector absent** → **degrade, do not fail.** Work from the `aos-ac-connect`
+- **Connector absent** → **degrade, do not fail.** Work from the `aos-activecampaign-connect`
   account map and `inbox/`; flag the gap.
 
 ## The lifecycle stages
@@ -98,7 +98,7 @@ ecommerce cycle have different stages. The table is the starting frame.
 
 1. Confirm the granted-folder root; read `AOS_CONFIG.md`.
 2. Verify `client/CLIENT_CONFIG.md`. If absent → `aos-onboard`.
-3. Read the `aos-ac-connect` account map; read any core `aos-diagnose-lifecycle`
+3. Read the `aos-activecampaign-connect` account map; read any core `aos-diagnose-lifecycle`
    deliverable for the strategic lifecycle read.
 4. Scan `brand/` — define the lifecycle from how *this* client's customers buy.
 
@@ -118,7 +118,7 @@ usually cost the most. Show the reasoning.
 ### Step 3 — Emit
 
 Write `deliverables/<YYYY-MM>/activecampaign-lifecycle-map.md` — the matrix and
-the ranked gap list, each gap mapped to an `aos-ac-automation-design` brief.
+the ranked gap list, each gap mapped to an `aos-activecampaign-automation-design` brief.
 Emit FNDs/RECs (dedup first). Present the draft — Accept / Revise / Regenerate.
 
 ## Output Sections
@@ -126,7 +126,7 @@ Emit FNDs/RECs (dedup first). Present the draft — Accept / Revise / Regenerate
 - Context + connector status
 - The coverage matrix — stage × automation × active? × performance
 - Ranked gaps — each with value-at-risk reasoning
-- Hand-off briefs — one per gap, for `aos-ac-automation-design`
+- Hand-off briefs — one per gap, for `aos-activecampaign-automation-design`
 - **What did we get wrong? What's missing?**
 
 ## Provenance
@@ -136,7 +136,7 @@ Every artifact carries the **standard provenance block** — `docs/artifact-vers
 ## Hard Rules
 
 1. **Map, don't build.** Produce the matrix and gap list; do not create
-   automations — that is `aos-ac-automation-design`.
+   automations — that is `aos-activecampaign-automation-design`.
 2. **Degrade, never fail** when the connector is absent.
 3. The lifecycle model is tailored from `brand/`, never a generic template.
 4. **Privacy** — work with automation metadata and aggregate engagement.
@@ -144,9 +144,9 @@ Every artifact carries the **standard provenance block** — `docs/artifact-vers
 
 ## Integration
 
-- **Upstream:** `aos-ac-connect`; core `aos-diagnose-lifecycle` (the strategic
-  L5 read); `aos-ac-audit`.
-- **Downstream:** each gap becomes an `aos-ac-automation-design` brief.
+- **Upstream:** `aos-activecampaign-connect`; core `aos-diagnose-lifecycle` (the strategic
+  L5 read); `aos-activecampaign-audit`.
+- **Downstream:** each gap becomes an `aos-activecampaign-automation-design` brief.
 
 ## Versioning
 

@@ -1,5 +1,5 @@
 ---
-name: aos-ac-pipeline
+name: aos-activecampaign-pipeline
 description: Design or audit an ActiveCampaign sales pipeline — deal stages, deal custom fields, lead and win-probability scoring, and the task automations that move deals. Trigger on "design my ActiveCampaign pipeline", "fix my deal stages", "set up lead scoring", "audit my ActiveCampaign CRM".
 scope: int-company
 flavor: [company, advanced, internal]
@@ -29,7 +29,7 @@ outputs:
   - ontology/recommendations/REC-NNN-*.md
 preflight:
   - client-config
-  - aos-ac-connect
+  - aos-activecampaign-connect
 connector:
   name: activecampaign
   required: false
@@ -69,11 +69,11 @@ separate, confirmed step.
 
 Connector-gated on `activecampaign` (see `docs/connector-activecampaign.md`).
 Note: deal-pipeline and scoring depth may live in **API v3** beyond the MCP
-subset — `aos-ac-connect` records what the live session reaches.
+subset — `aos-activecampaign-connect` records what the live session reaches.
 
 - **Connector present** → read the live pipelines, stages, deal fields, scoring
   rules, and stage-conversion data.
-- **Connector absent** → **degrade, do not fail.** Work from the `aos-ac-connect`
+- **Connector absent** → **degrade, do not fail.** Work from the `aos-activecampaign-connect`
   account map and `inbox/`; flag the gap; the design is then a plan to apply.
 
 ## What the skill covers
@@ -83,7 +83,7 @@ subset — `aos-ac-connect` records what the live session reaches.
 - **Deal stages** — named for *buyer* state, not internal activity; each with a
   clear entry and exit definition; no dead-end or ambiguous stages.
 - **Deal custom fields** — the structured attributes a deal needs, from the
-  `aos-ac-taxonomy` field vocabulary.
+  `aos-activecampaign-taxonomy` field vocabulary.
 - **Lead / contact scoring** — score rules that reflect genuine intent
   (behaviour, fit), used to prioritise; not vanity points.
 - **Win-probability scoring** — where ActiveCampaign's deal scoring / predictive
@@ -97,7 +97,7 @@ subset — `aos-ac-connect` records what the live session reaches.
 
 1. Confirm the granted-folder root; read `AOS_CONFIG.md`.
 2. Verify `client/CLIENT_CONFIG.md`. If absent → `aos-onboard`.
-3. Read the `aos-ac-connect` account map and the `aos-ac-taxonomy` field vocabulary.
+3. Read the `aos-activecampaign-connect` account map and the `aos-activecampaign-taxonomy` field vocabulary.
 4. Scan `brand/` — the pipeline must match how *this* client sells (deal size,
    cycle length, who decides).
 
@@ -148,10 +148,10 @@ Every artifact carries the **standard provenance block** — `docs/artifact-vers
 
 ## Integration
 
-- **Upstream:** `aos-ac-connect`; `aos-ac-taxonomy` (deal-field vocabulary);
-  `aos-ac-audit` (if it flagged the CRM).
-- **Downstream:** `aos-ac-automation-design` builds the task automations;
-  `aos-ac-performance` reviews stage conversion once live.
+- **Upstream:** `aos-activecampaign-connect`; `aos-activecampaign-taxonomy` (deal-field vocabulary);
+  `aos-activecampaign-audit` (if it flagged the CRM).
+- **Downstream:** `aos-activecampaign-automation-design` builds the task automations;
+  `aos-activecampaign-performance` reviews stage conversion once live.
 
 ## Versioning
 
